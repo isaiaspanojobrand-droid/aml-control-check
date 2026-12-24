@@ -9,3 +9,5 @@ A free tool that checks, on 100% of your data, whether ten AML controls actually
 - **Not legal advice.** A clean result means these checks found no gap in the files you loaded.
 
 It opens with synthetic sample data. The page explains the CSV files it needs and has examples to download. There is also a table of [public AML decisions on payment and e-money firms](https://isaiaspanojobrand-droid.github.io/aml-control-check/fines/), each one linked to its source.
+
+Typefaces: [Gloock](https://github.com/duartp/gloock) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), under the SIL Open Font License 1.1. A reduced copy of each is embedded in the pages.
