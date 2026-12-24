@@ -1,1 +1,11 @@
-# aml-control-check
+# AML control check
+
+A free tool that checks, on 100% of your data, whether ten AML controls actually ran: monitoring coverage, delegated monitoring, alert decisions, SAR timeliness and six more.
+
+**Open it:** [English](https://isaiaspanojobrand-droid.github.io/aml-control-check/) · [Español](https://isaiaspanojobrand-droid.github.io/aml-control-check/es/)
+
+- **Your files stay in your browser.** Nothing is uploaded, and the page's own security policy blocks every connection. You can also save the page and use it offline.
+- **Fixed rules, no AI.** Every result comes from a rule you can read in the source of the page.
+- **Not legal advice.** A clean result means these checks found no gap in the files you loaded.
+
+It opens with synthetic sample data. The page explains the CSV files it needs and has examples to download. Below, a table of public enforcement cases links each one to its source.
