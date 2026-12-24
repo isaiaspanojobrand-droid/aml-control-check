@@ -138,8 +138,8 @@ td:nth-child(2){min-width:9em;font-weight:650}td:nth-child(4){min-width:10em}@me
 <p class="mute" style="margin-top:14px">Last updated 24 December 2026. You can reuse the table if you link to this page.<br>Isaías: <a href="mailto:isaiaspanojobrand@gmail.com">isaiaspanojobrand@gmail.com</a></p></section>
 </main><footer class="band"><p><a href="../privacy/">Privacy and terms of use</a></p></footer>
 <script>// Roseta de grabado, como la de un billete: una línea por elemento comprobado. Las que fallan se salen del dibujo.
-// Rosette(canvas, {tick, pick}).show({n, miss: [{at: 0..1, ...}], failed}, animar)
-const Rosette = (canvas, { tick, pick }) => {
+// Rosette(canvas, {pick}).show({n, miss: [{at: 0..1, ...}], failed}, animar)
+const Rosette = (canvas, { pick }) => {
   const cx = canvas.getContext("2d"), done = document.createElement("canvas"), dx = done.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion:reduce)"), TAU = Math.PI * 2, IN = .2, OUT = .42, MAX = 1400;
   const OK = "#bfe3d3", MISS = "#ff6b3d", LIGHT = "#fff3d6";
@@ -149,7 +149,7 @@ const Rosette = (canvas, { tick, pick }) => {
   const sweep = x => x >= 1 ? 1 : x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
   // La línea que falla sale despedida tarde, se pasa un poco y vuelve
   const kick = x => x <= 0 ? 0 : 1 - Math.exp(-5 * x) * Math.cos(8 * x);
-  let S = 0, items = 0, lines = [], next = 0, start = 0, span = 0, frame = 0, seen = 0, lit = null, info = { n: 0, miss: [], failed: 0 };
+  let S = 0, items = 0, lines = [], next = 0, start = 0, span = 0, frame = 0, late = 0, lit = null, info = { n: 0, miss: [], failed: 0 };
 
   function plan() {
     items = Math.min(info.n, MAX);
@@ -187,7 +187,7 @@ const Rosette = (canvas, { tick, pick }) => {
     cx.clearRect(0, 0, S, S);
     const fade = 1 - out((t - span) / 700);
     if (span && fade > 0) { // un solo foco, el que acompaña al buril
-      const a = (sweep(t / span) - .035) * TAU - TAU / 4, x = S / 2 + S * .31 * Math.cos(a), y = S / 2 + S * .31 * Math.sin(a), g = cx.createRadialGradient(x, y, 0, x, y, S * .26);
+      const a = (sweep(t / span) - .08) * TAU - TAU / 4, x = S / 2 + S * .31 * Math.cos(a), y = S / 2 + S * .31 * Math.sin(a), g = cx.createRadialGradient(x, y, 0, x, y, S * .19);
       cx.globalAlpha = .42 * fade; g.addColorStop(0, LIGHT); g.addColorStop(.4, "#fff3d659"); g.addColorStop(1, "#fff3d600"); cx.fillStyle = g; cx.fillRect(0, 0, S, S);
     }
     cx.globalAlpha = 1; cx.drawImage(done, 0, 0, S, S);
@@ -199,18 +199,18 @@ const Rosette = (canvas, { tick, pick }) => {
       if (l.miss && l.miss !== lit) trace(cx, l, out((t - l.t) / 340), .05 * kick((t - l.t - 160) / 620));
     }
     if (lit) { cx.strokeStyle = LIGHT; cx.lineWidth *= 2; for (const l of lines) if (l.miss === lit) trace(cx, l, 1, .05); }
-    const at = Math.floor(sweep(span ? t / span : 1) * items);
-    if (at !== seen) { seen = at; let bad = 0, last = -1; for (const l of lines) { if (l.item >= at) break; if (l.miss && l.item !== last) { bad++; last = l.item; } } tick(at >= items, at, bad); }
     if (t < span + 1500) frame = requestAnimationFrame(paint);
   }
   function go(animate) {
-    cancelAnimationFrame(frame);
+    cancelAnimationFrame(frame); clearTimeout(late);
     const box = canvas.clientWidth, dpr = Math.min(2, devicePixelRatio || 1);
     if (!box) return;
     if (box !== S || canvas.width !== Math.round(box * dpr)) { S = box; for (const c of [canvas, done]) c.width = c.height = Math.round(S * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); dx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     else dx.clearRect(0, 0, S, S);
-    span = animate && !calm.matches ? animate : 0; next = 0; seen = -1; lit = null;
+    span = animate && !calm.matches ? animate : 0; next = 0; lit = null;
     plan(); start = performance.now() - (span ? 0 : 1e5); paint(performance.now());
+    // En una pestaña de fondo el navegador frena la animación: el dibujo se termina igual
+    if (span) late = setTimeout(() => { cancelAnimationFrame(frame); paint(start + 1e5); }, span + 1600);
   }
   const resized = new ResizeObserver(() => { if (canvas.clientWidth !== S) go(S ? 0 : 1700); });
   resized.observe(canvas);
@@ -244,14 +244,13 @@ function draw(){
 // Cada línea es una decisión, de la más reciente a la más antigua. Sin filtros se marca el fallo más repetido.
 let drawn="",hits=[],what="";
 const label=()=>("of {b} decisions").replace("{b}",rows.length)+(what?": "+what:"");
-const rosette=Rosette($("ros"),{tick(end,n,bad){$("rate").textContent=end?hits.length:bad},
- pick(m,go){$("cap").textContent=m?m.text:"One strand per decision, newest first. In orange, the ones you have selected. Point at one to see it.";if(m&&go){for(const i of["c","k","t"])$(i).value="";$("q").value=m.name;draw();$("list").scrollIntoView({behavior:calm()})}}});
+const rosette=Rosette($("ros"),{pick(m,go){$("cap").textContent=m?m.text:"One strand per decision, newest first. In orange, the ones you have selected. Point at one to see it.";if(m&&go){for(const i of["c","k","t"])$(i).value="";$("q").value=m.name;draw();$("list").scrollIntoView({behavior:calm()})}}});
 function picture(some){
  const t=$("t").value||(some?"":bars[0].dataset.t),b=bars.find(b=>b.dataset.t===t);what=b?b.lastChild.textContent:"";
  hits=rows.map((r,j)=>[r,j]).filter(([r])=>some?!r.hidden:r.dataset.t.split(" ").includes(t));
  for(const x of bars)x.classList.toggle("on",x===b);
- const key=hits.map(h=>h[1]).join();$("what").textContent=label();if(key===drawn&&drawn)return;const first=!drawn;drawn=key||"-";
- if(first||!hits.length)$("rate").textContent=hits.length;$("cap").textContent="One strand per decision, newest first. In orange, the ones you have selected. Point at one to see it.";
+ const key=hits.map(h=>h[1]).join();$("what").textContent=label();if(key===drawn&&drawn)return;drawn=key||"-";
+ $("rate").textContent=hits.length;$("cap").textContent="One strand per decision, newest first. In orange, the ones you have selected. Point at one to see it.";
  rosette.show({n:rows.length,failed:hits.length,miss:hits.map(([r,j])=>({at:(j+.5)/rows.length,name:r.cells[1].textContent,text:`${r.cells[1].textContent}, ${r.cells[0].textContent}: ${r.cells[3].firstChild.textContent}`}))},some?600:900)}
 for(const i of["c","k","t"])$(i).onchange=draw;$("q").oninput=draw;
 for(const b of bars)b.onclick=()=>{$("q").value="";$("t").value=$("t").value===b.dataset.t?"":b.dataset.t;draw();$("ros").scrollIntoView({behavior:calm(),block:"nearest"})};

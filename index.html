@@ -326,8 +326,8 @@ footer.band{padding-block:22px 34px;border-top:1px solid var(--line);font-size:1
 })(this);
 
 // Roseta de grabado, como la de un billete: una línea por elemento comprobado. Las que fallan se salen del dibujo.
-// Rosette(canvas, {tick, pick}).show({n, miss: [{at: 0..1, ...}], failed}, animar)
-const Rosette = (canvas, { tick, pick }) => {
+// Rosette(canvas, {pick}).show({n, miss: [{at: 0..1, ...}], failed}, animar)
+const Rosette = (canvas, { pick }) => {
   const cx = canvas.getContext("2d"), done = document.createElement("canvas"), dx = done.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion:reduce)"), TAU = Math.PI * 2, IN = .2, OUT = .42, MAX = 1400;
   const OK = "#bfe3d3", MISS = "#ff6b3d", LIGHT = "#fff3d6";
@@ -337,7 +337,7 @@ const Rosette = (canvas, { tick, pick }) => {
   const sweep = x => x >= 1 ? 1 : x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2;
   // La línea que falla sale despedida tarde, se pasa un poco y vuelve
   const kick = x => x <= 0 ? 0 : 1 - Math.exp(-5 * x) * Math.cos(8 * x);
-  let S = 0, items = 0, lines = [], next = 0, start = 0, span = 0, frame = 0, seen = 0, lit = null, info = { n: 0, miss: [], failed: 0 };
+  let S = 0, items = 0, lines = [], next = 0, start = 0, span = 0, frame = 0, late = 0, lit = null, info = { n: 0, miss: [], failed: 0 };
 
   function plan() {
     items = Math.min(info.n, MAX);
@@ -375,7 +375,7 @@ const Rosette = (canvas, { tick, pick }) => {
     cx.clearRect(0, 0, S, S);
     const fade = 1 - out((t - span) / 700);
     if (span && fade > 0) { // un solo foco, el que acompaña al buril
-      const a = (sweep(t / span) - .035) * TAU - TAU / 4, x = S / 2 + S * .31 * Math.cos(a), y = S / 2 + S * .31 * Math.sin(a), g = cx.createRadialGradient(x, y, 0, x, y, S * .26);
+      const a = (sweep(t / span) - .08) * TAU - TAU / 4, x = S / 2 + S * .31 * Math.cos(a), y = S / 2 + S * .31 * Math.sin(a), g = cx.createRadialGradient(x, y, 0, x, y, S * .19);
       cx.globalAlpha = .42 * fade; g.addColorStop(0, LIGHT); g.addColorStop(.4, "#fff3d659"); g.addColorStop(1, "#fff3d600"); cx.fillStyle = g; cx.fillRect(0, 0, S, S);
     }
     cx.globalAlpha = 1; cx.drawImage(done, 0, 0, S, S);
@@ -387,18 +387,18 @@ const Rosette = (canvas, { tick, pick }) => {
       if (l.miss && l.miss !== lit) trace(cx, l, out((t - l.t) / 340), .05 * kick((t - l.t - 160) / 620));
     }
     if (lit) { cx.strokeStyle = LIGHT; cx.lineWidth *= 2; for (const l of lines) if (l.miss === lit) trace(cx, l, 1, .05); }
-    const at = Math.floor(sweep(span ? t / span : 1) * items);
-    if (at !== seen) { seen = at; let bad = 0, last = -1; for (const l of lines) { if (l.item >= at) break; if (l.miss && l.item !== last) { bad++; last = l.item; } } tick(at >= items, at, bad); }
     if (t < span + 1500) frame = requestAnimationFrame(paint);
   }
   function go(animate) {
-    cancelAnimationFrame(frame);
+    cancelAnimationFrame(frame); clearTimeout(late);
     const box = canvas.clientWidth, dpr = Math.min(2, devicePixelRatio || 1);
     if (!box) return;
     if (box !== S || canvas.width !== Math.round(box * dpr)) { S = box; for (const c of [canvas, done]) c.width = c.height = Math.round(S * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0); dx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     else dx.clearRect(0, 0, S, S);
-    span = animate && !calm.matches ? animate : 0; next = 0; seen = -1; lit = null;
+    span = animate && !calm.matches ? animate : 0; next = 0; lit = null;
     plan(); start = performance.now() - (span ? 0 : 1e5); paint(performance.now());
+    // En una pestaña de fondo el navegador frena la animación: el dibujo se termina igual
+    if (span) late = setTimeout(() => { cancelAnimationFrame(frame); paint(start + 1e5); }, span + 1600);
   }
   const resized = new ResizeObserver(() => { if (canvas.clientWidth !== S) go(S ? 0 : 1700); });
   resized.observe(canvas);
@@ -437,14 +437,13 @@ const policy=()=>{const p={};for(const[k]of F){const v=$(k).value.trim();if(k===
 const place=(()=>{let of=null,at={};return id=>{if(of!==data){of=data;at={};for(const rows of Object.values(data))rows.forEach((x,i)=>{const k=Object.values(x)[0];if(!(k in at))at[k]=i/rows.length})}return at[id]??.5}})();
 let drawn="",now=null;
 const rosette=Rosette($("ros"),{
- tick(end,n,bad){$("rate").textContent=end?rate(now):num(Math.round((1-bad/Math.max(1,n))*1000)/10)+"%"},
  pick(m,go){$("cap").textContent=m?`${m.id}: ${m.text}`:caption();if(m&&go){$("ctl").value=now.id;$("q").value=m.id;list();$("exc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}});
 const caption=()=>!now.population?"There is no data for this check.":(now.population>1400?`${num(now.population)} items checked. Each strand stands for several.`:`${num(now.population)} items checked, one strand each.`)+(now.failed?` The ${num(now.failed)} that failed are in orange. Point at one to see why.`:" None failed.");
 function picture(){
  now=res.find(r=>r.id===$("ctl").value)||res.find(r=>r.failed)||res[0];
  for(const b of document.querySelectorAll("#bars button")){b.classList.toggle("on",b.dataset.c===now.id);b.setAttribute("aria-pressed",b.dataset.c===$("ctl").value)}
- const key=[now.id,now.population,now.failed,own].join();if(key===drawn)return;const first=!drawn;drawn=key;
- $("what").textContent=now.name;$("cap").textContent=caption();if(first||!now.population)$("rate").textContent=rate(now);
+ const key=[now.id,now.population,now.failed,own].join();if(key===drawn)return;drawn=key;
+ $("what").textContent=now.name;$("cap").textContent=caption();$("rate").textContent=rate(now);
  const miss=new Map();for(const e of now.exceptions){const k=e.type+" "+e.entity;if(!miss.has(k))miss.set(k,{id:e.entity,at:place(e.entity),text:e.text})}
  rosette.show({n:now.population,failed:now.failed,miss:[...miss.values()].sort((a,b)=>a.at-b.at)},1000)}
 const rate=r=>r.rate===null?"n/a":num(r.rate)+"%";
