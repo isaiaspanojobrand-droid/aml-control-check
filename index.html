@@ -442,7 +442,7 @@ const names={},LANG=document.documentElement.lang,num=n=>n.toLocaleString(LANG);
 const TR=(D.tr||[]).map(([a,b])=>[new RegExp(`^${a}$`,"s"),b]),tr=s=>{for(const[a,b]of TR){const m=a.exec(s);if(m)return b.replace(/([$#])(\d)/g,(_,k,i)=>k==="$"?m[i]:m[i].split(", ").map(tr).join(", "))}return s};
 const policy=()=>{const p={};for(const[k]of F){const v=$(k).value.trim();if(k==="as_of"){if(E.day(v)!==null)p[k]=v}else if(k==="monitored_tx_types")p[k]=v.split(/[\s,;]+/).filter(Boolean);else if(/^\d+$/.test(v))p[k]=+v}return p};
 // Where each exception sits in its file, so that the drawing keeps the order of the data.
-const place=(()=>{let of=null,at={};return id=>{if(of!==data){of=data;at={};for(const rows of Object.values(data))rows.forEach((x,i)=>{const k=Object.values(x)[0];if(!(k in at))at[k]=i/rows.length})}return at[id]??.5}})();
+const place=(()=>{let of=null,at;return id=>{if(of!==data){of=data;at=Object.create(null);for(const rows of Object.values(data))rows.forEach((x,i)=>{const k=Object.values(x)[0];if(!(k in at))at[k]=i/rows.length})}return at[id]??.5}})();
 let drawn="",now=null;
 const marks=Marks($("marks"),{
  pick(m,go){$("cap").textContent=m?`${m.id}: ${m.text}`:caption();if(m&&go){$("ctl").value=now.id;$("q").value=m.id;list();$("exc").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}});
@@ -475,8 +475,8 @@ function list(){
  picture()}
 $("bars").onclick=e=>{const b=e.target.closest("button");if(b){$("ctl").value=$("ctl").value===b.dataset.c?"":b.dataset.c;$("q").value="";list()}};
 $("ctl").onchange=list;$("q").oninput=list;$("pol").oninput=draw;
-// Tabs, so that it pastes into columns in any Excel. A leading =, +, - or @ would run as a formula.
-const cell=v=>{v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return v.replace(/[\t\r\n]+/g," ")};
+// Tabs, so that it pastes into columns in any Excel. A leading =, +, - or @ would run as a formula, also behind a quote.
+const cell=v=>{v=String(v);if(/^["=+\-@＝＋－＠]/.test(v))v="'"+v;return v.replace(/[\t\r\n]+/g," ")};
 $("copy").onclick=async()=>{const t=[["Check","Severity","Type","Item","Partner","What is wrong"].join("\t"),...shown.map(e=>[names[e.control],tr(e.severity),tr(e.type),e.entity,e.partner,e.text].map(cell).join("\t"))].join("\n");
  try{await navigator.clipboard.writeText(t);$("copied").textContent=`Copied ${num(shown.length)} rows.`}catch{$("copied").textContent="Your browser blocked the copy."}};
 // Only pass rates and counts: no IDs and no partner names, so it can be pasted into an email.
@@ -485,7 +485,7 @@ $("brief").onclick=async()=>{const t=[own?"AML control check on our data":"AML c
 const say=(title,items)=>{$("msg").innerHTML=title?`<b>${esc(title)}</b><ul>${items.map(i=>`<li>${esc(tr(i))}</li>`).join("")}</ul>`:""};
 $("files").onchange=async ev=>{
  const got={},skip=[];let name="";
- try{for(const f of ev.target.files){name=f.name;const k=f.name.toLowerCase().replace(/\.csv$/,"");if(E.REQUIRED[k])got[k]=E.parseCSV(new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()));else skip.push(`${f.name} was ignored: the name is not one of the six files.`)}}
+ try{for(const f of ev.target.files){name=f.name;const k=f.name.toLowerCase().replace(/\.csv$/,"");if(Object.hasOwn(E.REQUIRED,k))got[k]=E.parseCSV(new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()));else skip.push(`${f.name} was ignored: the name is not one of the six files.`)}}
  catch{say(`${name} could not be read.`,["Save it as CSV in UTF-8 and try again."]);ev.target.value="";return}
  ev.target.value="";const v=E.validate(got,policy());
  if(v.errors.length){say("These files cannot be checked yet.",[...v.errors,...skip]);return}
