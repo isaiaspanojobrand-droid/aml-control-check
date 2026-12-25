@@ -10,4 +10,8 @@ A free tool that checks, on 100% of your data, whether ten AML controls actually
 
 It opens with synthetic sample data. The page explains the CSV files it needs and has examples to download. There is also a table of [public AML decisions on payment and e-money firms](https://isaiaspanojobrand-droid.github.io/aml-control-check/fines/), each one linked to its source.
 
+## Copyright
+
+© 2026 Isaías. All rights reserved. This repository is public so that anyone can check what the page does with their data; it is not open source. You can use the tool free of charge, also at work. You may not copy, republish or sell the site, its code or its images without written permission. You can reuse the table of decisions if you link to its page.
+
 Typefaces: [Archivo](https://github.com/Omnibus-Type/Archivo) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk), under the SIL Open Font License 1.1. A reduced copy of each is embedded in the pages. The hand counter was modelled and rendered in Blender for this site.
