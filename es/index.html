@@ -497,8 +497,8 @@ draw();
   const N = 48, still = matchMedia("(prefers-reduced-motion:reduce)").matches, tall = matchMedia("(max-aspect-ratio:13/10)");
   const track = document.getElementById("track"), canvas = track.querySelector("canvas"), cx = canvas.getContext("2d"), beats = [...track.querySelectorAll(".beat")];
   const dir = canvas.dataset.src + (tall.matches && innerWidth * Math.min(2, devicePixelRatio || 1) < 1500 ? "m/" : ""), saving = navigator.connection?.saveData;
-  // [avance de la página, avance de la animación]: el contador espera mientras se lee y luego gira
-  const KEY = [[0, 0], [.33, .2], [.58, .24], [.78, 1], [1, 1]], WHEN = [[-1, .26], [.33, .6], [.72, 9]];
+  // [avance de la página, avance de la animación]: el botón baja con el primer gesto y los números giran enseguida
+  const KEY = [[0, 0], [.1, .24], [.7, 1], [1, 1]], WHEN = [[-1, .22], [.22, .56], [.58, 9]];
   const pace = p => { let i = 1; while (i < KEY.length - 1 && p > KEY[i][0]) i++; const [a, b] = [KEY[i - 1], KEY[i]]; return a[1] + (b[1] - a[1]) * Math.min(1, Math.max(0, (p - a[0]) / (b[0] - a[0]))); };
   const pics = [], ready = i => pics[i]?.complete && pics[i].naturalWidth;
   let W = 0, H = 0, low = 0, at = 0, last = -1, shown = -1, running = false, seen = true;
@@ -541,7 +541,7 @@ draw();
     running = seen && at !== p; if (running) requestAnimationFrame(tick);
   }
   const wake = () => { if (!running && !still) { running = true; requestAnimationFrame(tick); } };
-  if (still) { at = 1; get(N - 1); } else { get(0); addEventListener("scroll", wake, { passive: true }); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(track); addEventListener("load", load, { once: true }); }
+  if (still) { at = 1; get(N - 1); } else { get(0); addEventListener("scroll", wake, { passive: true }); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(track); load(); }
   new ResizeObserver(size).observe(canvas); document.fonts.ready.then(size); size(); wake();
 }
 </script></body></html>
