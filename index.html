@@ -61,8 +61,19 @@ table{border-collapse:collapse;width:100%;font-size:16px;border-top:3px solid va
 .facts b{font-size:clamp(60px,9vw,150px);line-height:.8;color:#ffc94d;white-space:nowrap}.facts span{font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:34ch}
 .three>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding-block:26px;border-top:3px solid currentColor}.three h2{font-size:clamp(21px,1.9vw,28px);line-height:1.08;letter-spacing:-.03em;margin:0}.three p{margin:0;font-size:18px}.three p+p{margin-top:14px}
 .pic{position:relative;overflow:hidden}.pic>img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;margin:0;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}.pic>:not(img){position:relative}#contact p{max-width:1360px;padding-inline-end:max(0px,100% - 44ch);font-size:18px}#contact .act{overflow-wrap:anywhere}
-/* Lo que no hace */
-.gap{display:grid;grid-template-columns:max-content minmax(0,auto);justify-content:start;gap:0 clamp(28px,7vw,120px);margin-block:clamp(26px,3.4vw,48px);align-items:end}.gap p{margin:0;font-size:16px}#gapname{grid-column:1/-1;width:0;min-width:100%;font-weight:700;font-size:18px;margin-bottom:10px}.gap b{display:block;font:900 clamp(48px,max(10vw,min(15vw,60px)),168px)/.95 Archivo,"Arial Black",sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.gap p:last-child b{color:var(--hot)}
+/* En qué te podemos ayudar */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,4vw,56px)}.tabs button{display:flex;flex-direction:column;gap:6px;padding:20px clamp(14px,2vw,28px) 22px;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;line-height:1.35;text-align:start;cursor:pointer;border-top:3px solid var(--line);transition:background-color .15s,border-color .15s}.tabs b{font:900 clamp(20px,1.9vw,28px)/1.08 Archivo,"Arial Black",sans-serif;letter-spacing:-.03em}.tabs button:hover{border-color:var(--ink)}.tabs [aria-selected=true]{background:#f9bd45;color:#15120b;border-color:#f9bd45}.tabs :focus-visible{position:relative;z-index:1}
+.scene{--focus:#15120b;background:#f9bd45;color:#15120b;padding:clamp(20px,3.4vw,52px);min-height:clamp(470px,40vw,560px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}.scene[hidden]{display:none}.scene .row{margin:0;gap:12px 24px}.scene .act{background:#15120b;color:#ffd257}#help .scene .act:hover{background:#3a321d}.scene small{font-size:15px;flex:1 1 220px}.scene p{margin:0}
+.big{display:flex;flex-wrap:wrap;align-items:end;gap:10px clamp(20px,4vw,64px)}.big>b{font:900 clamp(64px,11vw,176px)/.82 Archivo,"Arial Black",sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.big p{flex:1 1 260px;max-width:34ch;font-size:clamp(17px,1.5vw,21px);line-height:1.35;font-weight:500;min-height:4.1em}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,1vw,16px);height:clamp(110px,13vw,190px);align-items:end}.cols i{height:100%;background:#15120b1a;position:relative;cursor:pointer}.cols i::before{content:"";position:absolute;inset:0;background:#15120b;transform:scaleY(var(--h,0));transform-origin:bottom;transition:transform .5s cubic-bezier(.19,1,.22,1)}.cols i.bad::before{background:#c42a0c}
+#hmonth{appearance:none;width:calc(100% - 100%/6 + 34px);align-self:center;min-height:44px;padding:0;margin:0;border:0;background:linear-gradient(#15120b,#15120b) center/100% 3px no-repeat;cursor:pointer}#hmonth::-webkit-slider-thumb{appearance:none;width:34px;height:34px;background:#15120b;border:7px solid #fff3d6;outline:3px solid #15120b;cursor:grab}#hmonth::-moz-range-thumb{width:20px;height:20px;border-radius:0;background:#15120b;border:7px solid #fff3d6;outline:3px solid #15120b;cursor:grab}
+.do{font-size:clamp(18px,1.7vw,24px);line-height:1.3;font-weight:600;max-width:46ch;min-height:2.6em}
+#hlist{display:grid}#hlist button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:4px 16px;align-items:center;width:100%;min-height:60px;padding:10px 0;border:0;border-top:2px solid #15120b;background:none;color:inherit;font:inherit;font-size:16px;line-height:1.3;text-align:start;cursor:pointer}#hlist button:not(:disabled):hover .box{background:#15120b33}#hlist button:disabled{cursor:default;opacity:1}.cap{display:inline-block}.cap::first-letter{text-transform:uppercase}#hlist .txt{overflow-wrap:anywhere}#hlist .box{width:30px;height:30px;border:3px solid #15120b;display:grid;place-items:center}#hlist .box svg{width:20px;fill:none;stroke:#ffd257;stroke-width:4;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .3s}#hlist [aria-pressed=true] .box{background:#15120b!important}#hlist [aria-pressed=true] svg{stroke-dashoffset:0}
+#hlist .out{padding:5px 10px;font-weight:700;font-size:15px;background:#15120b;color:#ffd257;animation:pop .4s cubic-bezier(.19,1,.22,1) both;animation-delay:calc(var(--i)*110ms)}#hlist .out.back{background:#c42a0c;color:#fff}#hlist .out.wait{background:none;color:#15120b;box-shadow:inset 0 0 0 2px #15120b}@keyframes pop{from{opacity:0;transform:translateX(28px)}}
+#hash{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(3px,.4vw,6px)}#hash i{display:grid;place-items:center;height:clamp(32px,3.6vw,54px);background:#15120b;color:#ffd257;font:700 clamp(16px,1.6vw,24px)/1 Archivo,sans-serif;transition:background-color .25s,color .25s;transition-delay:calc(var(--i)*9ms)}#hash i.new{background:#c42a0c;color:#fff}#hrow{font-size:16px;min-height:1.6em;overflow-wrap:anywhere}
+.trial h2{font-size:clamp(50px,10.4vw,168px);line-height:.88;letter-spacing:-.045em;margin-bottom:clamp(18px,2vw,30px)}.trial>p{font-size:clamp(18px,1.6vw,23px);line-height:1.4;max-width:52ch}.trial ol{list-style:none;padding:0;margin:clamp(26px,3vw,44px) 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(18px,2.4vw,40px)}.trial li{border-top:3px solid var(--ink);padding:16px 0 20px;max-width:none}.trial li b{display:block;font:900 clamp(20px,1.9vw,28px)/1.1 Archivo,"Arial Black",sans-serif;letter-spacing:-.03em;margin-bottom:8px}.trial .row p{margin:0;flex:1 1 260px}.trial .act{min-height:60px;padding-inline:32px;font-size:19px}
+.what{margin-top:clamp(56px,7vw,110px)}.after{margin:clamp(26px,3vw,40px) 0 0}
+@media(max-width:700px){.tabs{grid-template-columns:minmax(0,1fr)}.tabs button{padding:14px 18px 16px}.scene{min-height:560px}.trial ol{grid-template-columns:minmax(0,1fr)}#hash{grid-template-columns:repeat(8,minmax(0,1fr))}#hlist button{grid-template-columns:34px minmax(0,1fr)}#hlist .out{grid-column:2;justify-self:start}}
 footer.band{padding-block:26px 38px;font-size:16px}footer p{margin:0}
 @media(max-aspect-ratio:13/10){.beat{inset:76px max(18px,4vw) auto;width:auto;display:block}.beat h1,.beat h2{font-size:clamp(36px,11.4vw,84px)}.beat h2.huge{font-size:min(24.5vw,170px)}.beat p{margin-top:14px}.beat .row{margin-top:18px}.beat small{display:block;margin-top:10px}}
 @media(max-width:900px){#bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.pic>img{display:none}}
@@ -93,14 +104,27 @@ footer.band{padding-block:26px 38px;font-size:16px}footer p{margin:0}
 <div id="msg" role="alert"></div>
 <div class="panel"><details open><summary>Your policy</summary><p>Deadlines come from your own policy, not from the law. Results update as you type.</p><div class="pol" id="pol"></div></details>
 <details><summary>Columns in each file, with examples to download</summary><p>Use internal IDs only: no names, documents or IBANs. Dates as YYYY-MM-DD. Commas or semicolons both work. Add <code>relationship_type</code> (<code>occasional</code> or <code>business</code>) to customers.csv to run the relationship check. <code>decision</code> is <code>no_suspicion</code> or <code>suspicious</code>.</p><table class="stack"><thead><tr><th>File</th><th>Columns</th></tr></thead><tbody id="cols"></tbody></table></details></div></section>
-<section class="band" id="limits"><h2>You know what failed today. What about next month?</h2>
-<p><b>This is what this site does not do.</b> It checks the files you load, once, and keeps nothing. That leaves four questions open.</p>
-<div class="gap"><p id="gapname"></p><p>Today<b id="today"></b></p><p>Next month<b>?</b></p></div>
-<div class="three">
-<div><h3>Are you getting better or worse?</h3><p>The site does not remember your last check, so it cannot compare it with today’s. The same percentage can be progress or the start of a problem.</p></div>
-<div><h3>Is what you fixed still fixed?</h3><p>A failure can leave the list because someone fixed it or because it is no longer in the file. Here, both look the same.</p></div>
-<div><h3>Could you show that you checked?</h3><p>You can copy the list and the summary. What you will not have is a report, or a record of exactly which data you tested.</p></div>
-<div><h3>Who is dealing with each failure?</h3><p>The list says what failed and how severe it is. It does not say where to start, who owns it or whether anyone closed it.</p></div></div></section>
+<section class="band" id="help"><div class="trial"><h2>30 days free</h2><p>Try it with one month of your data, on your own machine. If it is no use to you, we leave it there and you pay nothing.</p>
+<ol><li><b>Day one</b>We prepare the files with you. You already have in writing what it would cost to go on.</li><li><b>During the month</b>You get the report: what fails, where, and what to look at first.</li><li><b>Day 30</b>We go through it together in a meeting and you decide whether to go on.</li></ol>
+<div class="row"><a class="act" id="hmail" href="#contact">Ask for the free trial</a><p><b>Only for the first firm.</b> We are looking for one to test it with in depth.</p></div></div>
+<div class="what"><h2>How we can help</h2>
+<p>The check tells you where you stand today. We take care of what comes next, every month and on your own machine. Try it here.</p></div>
+<div class="tabs" role="tablist" aria-label="How we can help">
+<button type="button" role="tab" id="ht0" aria-controls="hp0" aria-selected="true"><b>See if you are improving</b><span>We compare each month with the last one.</span></button>
+<button type="button" role="tab" id="ht1" aria-controls="hp1" aria-selected="false" tabindex="-1"><b>Close every failure</b><span>We follow up what your team fixes.</span></button>
+<button type="button" role="tab" id="ht2" aria-controls="hp2" aria-selected="false" tabindex="-1"><b>Be able to prove it</b><span>We keep the evidence of what was checked.</span></button></div>
+<div class="scene" role="tabpanel" id="hp0" aria-labelledby="ht0">
+<div class="big"><b id="hrate" aria-hidden="true"></b><p id="hsay" aria-live="polite"></p></div>
+<div class="cols" id="hcols" aria-hidden="true"></div>
+<input type="range" id="hmonth" name="hmonth" min="1" max="6" step="1" value="1" autocomplete="off" aria-label="Month">
+<div class="row"><button class="act" type="button" id="hplay">Watch six months</button><small>Month 1 is the result you see above. The others are an example.</small></div></div>
+<div class="scene" role="tabpanel" id="hp1" aria-labelledby="ht1" hidden>
+<p class="do" id="hdo" aria-live="polite"></p><div id="hlist"></div>
+<div class="row"><button class="act" type="button" id="hnext">Go to next month</button><small>The failures come from the list above. What happens next month is an example.</small></div></div>
+<div class="scene" role="tabpanel" id="hp2" aria-labelledby="ht2" hidden>
+<p class="do" id="hproof" aria-live="polite"></p><div id="hash" role="img"></div><p id="hrow"></p>
+<div class="row"><button class="act" type="button" id="htamper">Change one value</button><small>The fingerprint is worked out now, in your browser. Nothing is sent.</small></div></div>
+<p class="after"><b>After that, from €9,000 a year, plus VAT.</b> That is the monthly plan, up to 50 employees. If you are more, you get the price in writing before we start.</p></section>
 <section class="band coal"><h2>It has already happened to others.</h2><ul class="facts">
 <li><b>60M+</b><span>transactions left unmonitored at Metro Bank, because of an error in how data was loaded.</span></li>
 <li><b>96%</b><span>of 128,531 MoneyGram customers with 12 or more transactions were still treated as occasional.</span></li>
@@ -467,7 +491,7 @@ function picture(){
 const rate=r=>r.rate===null?"n/a":num(r.rate)+"%";
 function draw(){
  res=E.run(data,policy());for(const r of res){names[r.id]=r.name=tr(r.name);r.question=tr(r.question);for(const e of r.exceptions)e.text=tr(e.text)}
- $("gapname").textContent=res[0].name+(own?", in your data":", in the sample data");$("today").textContent=rate(res[0]);
+ queueMicrotask(()=>help());
  const all=res.reduce((n,r)=>n+r.exceptions.length,0),gaps=res.filter(r=>r.failed).length,empty=res.filter(r=>!r.population).length,cur=$("ctl").value;
  const read=Object.entries(data).map(([f,r])=>`${f} ${num(r.length)}`).join(", ");
  $("source").textContent=own?`Rows read: ${read}. `+"Share of items where each control ran as it should.":"Synthetic sample of a fictional e-money institution. Share of items where each control ran as it should.";
@@ -503,6 +527,69 @@ $("files").onchange=async ev=>{
  const n=new Date();$("as_of").value=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`;
  data=got;own=true;ignored=skip;$("ctl").value="";$("q").value="";draw();$("run").scrollIntoView()};
 $("sample").onclick=()=>{data=sample;own=false;notes=0;$("as_of").value=E.POLICY.as_of;say("");draw()};
+// En qué te podemos ayudar: parte del resultado que hay en pantalla, sea el del ejemplo o el de los ficheros del visitante.
+const help=(()=>{
+ const T={"play": "Watch six months", "pause": "Stop", "month": "Month", "first": "{name}, in the sample data. Move the slider to see what happens next.", "first_own": "{name}, in your data. Move the slider to see what happens next.", "better": "Month {m}: up {d} points. What you did is working.", "worse": "Month {m}: down {d} points. This is where we alert you, and you see which failures are new.", "same": "Month {m}: the same as the month before.", "mark": "Mark the failures you would call fixed.", "marked": "{n} marked. Will they still be fixed next month?", "marked1": "1 marked. Will it still be fixed next month?", "caught": "Marking it is not enough. We check again, and whatever still fails is reopened.", "one": "We checked this one again and it is fine. Try marking more.", "none": "If nobody fixes it, the failure stays on the list, with whatever notes your team has added.", "clean": "There is no failure to follow up in this data.", "ok": "Fixed and checked", "back": "Reopened: still failing", "gone": "Not checked: no longer in the file", "open": "Still open", "next": "Go to next month", "again": "Start again", "sealed": "This is the fingerprint of the data on your screen. Every report carries its own.", "broken": "With one value different, {n} of the 64 characters change. That is how you can tell if someone edits the data later.", "changed": "Transaction {id}, column {k}: {old} becomes {neu}.", "tamper": "Change one value", "undo": "Put it back", "nohash": "Your browser cannot work out the fingerprint on this page.", "subject": "30-day free trial"},calm=matchMedia("(prefers-reduced-motion:reduce)"),fill=(s,o)=>s.replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+ const tabs=[0,1,2].map(i=>$("ht"+i)),panes=[0,1,2].map(i=>$("hp"+i));
+ const pct=n=>num(Math.round(n*10)/10)+"%";
+ const rolls=new Map();
+ function roll(el,to,show){
+  cancelAnimationFrame(rolls.get(el)?.id);const from=rolls.get(el)?.now??to,t0=performance.now(),s={now:from};rolls.set(el,s);
+  if(calm.matches||from===to){s.now=to;el.textContent=show(to);return}
+  (function step(t){const p=Math.min(1,Math.max(0,(t-t0)/600)),e=1-(1-p)**4;s.now=from+(to-from)*e;el.textContent=show(p<1?s.now:to);if(p<1)s.id=requestAnimationFrame(step);else s.now=to})(t0)}
+ function open(i,focus){tabs.forEach((t,j)=>{t.setAttribute("aria-selected",j===i);t.tabIndex=j===i?0:-1;panes[j].hidden=j!==i});stop();if(focus)tabs[i].focus();if(i===2)seal()}
+ tabs.forEach((t,i)=>{t.onclick=()=>open(i);t.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];const to=d?(i+d+3)%3:e.key==="Home"?0:e.key==="End"?2:-1;if(to>=0){e.preventDefault();open(to,true)}}});
+
+ // 1. Seis meses. El primero es el resultado real; los demás, un ejemplo que mejora y un mes empeora.
+ let path=[],name="",timer=0;
+ const stop=()=>{clearInterval(timer);timer=0;$("hplay").textContent=T.play};
+ function month(m){
+  $("hmonth").value=m;const now=path[m-1],was=path[m-2],diff=was===undefined?0:Math.round((now-was)*10)/10;
+  roll($("hrate"),now,pct);
+  const say=m===1?fill(own?T.first_own:T.first,{name}):fill(diff<0?T.worse:diff>0?T.better:T.same,{m,d:num(Math.abs(diff))});
+  $("hsay").textContent=say;$("hmonth").setAttribute("aria-valuetext",`${T.month} ${m}: ${pct(now)}`);
+  [...$("hcols").children].forEach((c,j)=>{c.style.setProperty("--h",j<m?Math.max(.02,path[j]/100):0);c.className=j&&path[j]<path[j-1]?"bad":""})}
+ $("hcols").innerHTML="<i></i>".repeat(6);
+ $("hcols").onclick=e=>{const i=[...$("hcols").children].indexOf(e.target);if(i>=0){stop();month(i+1)}};
+ $("hmonth").oninput=e=>{stop();month(+e.target.value)};
+ $("hplay").onclick=()=>{if(timer)return stop();let m=1;month(m);$("hplay").textContent=T.pause;timer=setInterval(()=>{month(++m);if(m===6)stop()},1300)};
+
+ // 2. Fallos de verdad de la lista. Lo que pasa el mes siguiente es un ejemplo de los cuatro estados que distingue la versión mensual.
+ let items=[],fixed=new Set(),after=false;
+ function queue(){
+  let n=0;const fate=items.map((_,i)=>fixed.has(i)?["ok","back","gone"][n++%3]:"open");
+  $("hlist").innerHTML=items.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="${fixed.has(i)}" ${after?"disabled":""}><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></span><span class="txt"><b class="cap">${esc(tr(e.type))} ${esc(e.entity)}</b><br>${esc(e.text)}</span>${after?`<span class="out ${{back:"back",gone:"wait",open:"wait"}[fate[i]]||""}" style="--i:${i}">${T[fate[i]]}</span>`:""}</button>`).join("");
+  $("hdo").textContent=!items.length?T.clean:!after?(fixed.size?fill(fixed.size===1?T.marked1:T.marked,{n:fixed.size}):T.mark):fixed.size>1?T.caught:fixed.size?T.one:T.none;
+  $("hnext").textContent=after?T.again:T.next;$("hnext").hidden=!items.length}
+ $("hlist").onclick=e=>{const b=e.target.closest("button");if(!b||after)return;const i=+b.dataset.i;fixed.has(i)?fixed.delete(i):fixed.add(i);b.setAttribute("aria-pressed",fixed.has(i));$("hdo").textContent=fixed.size?fill(fixed.size===1?T.marked1:T.marked,{n:fixed.size}):T.mark};
+ $("hnext").onclick=()=>{after=!after;if(!after)fixed.clear();queue()};
+
+ // 3. Huella SHA-256 calculada en el navegador sobre los datos en pantalla.
+ let first="",bent=false,turn=0;
+ async function seal(){
+  const me=++turn,rows=data.transactions,row=rows[0],key="tx_id" in row?"tx_id":Object.keys(row)[0],k=["amount_eur","tx_date"].find(x=>row[x])||key,old=String(row[k]);
+  const end=old.search(/\d(?=\D*$)/),neu=end<0?old+"x":old.slice(0,end)+(+old[end]+1)%10+old.slice(end+1);
+  if(!crypto.subtle){$("hproof").textContent=T.nohash;return}
+  const print=async v=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify({...data,transactions:[v===undefined?row:{...row,[k]:v},...rows.slice(1)]}))))].map(b=>b.toString(16).padStart(2,"0")).join("");
+  first=await print();const now=bent?await print(neu):first;if(me!==turn)return;
+  if($("hash").children.length!==64)$("hash").innerHTML=[...now].map((_,i)=>`<i aria-hidden="true" style="--i:${i}"></i>`).join("");
+  let n=0;[...now].forEach((c,i)=>{const el=$("hash").children[i],d=c!==first[i];n+=d;el.textContent=c;el.classList.toggle("new",d)});
+  $("hash").setAttribute("aria-label",`SHA-256: ${now}`);
+  $("hproof").textContent=bent?fill(T.broken,{n}):T.sealed;$("hrow").textContent=bent?fill(T.changed,{id:row[key],k,old,neu}):"";$("htamper").textContent=bent?T.undo:T.tamper}
+ $("htamper").onclick=()=>{bent=!bent;seal()};
+
+ // El correo sale de la sección de contacto, para no repetirlo.
+ const a=document.querySelector("#contact a");if(a)$("hmail").href=`${a.href.split("?")[0]}?subject=${encodeURIComponent(T.subject)}`;
+
+ let last="";
+ return()=>{
+  const c=res.find(r=>r.id===$("ctl").value&&r.rate!==null)||res.find(r=>r.failed)||res.find(r=>r.rate!==null);
+  const key=JSON.stringify([own,c?.id,res.map(r=>[r.rate,r.exceptions.length])]);if(key===last)return;last=key;
+  const r=c?.rate??100,up=x=>r+(100-r)*x,dip=Math.max(0,up(.6)-6);
+  name=c?.name||"";path=[r,up(.35),up(.6),dip,up(.8),up(.94)].map(x=>Math.round(x*10)/10);stop();month(1);
+  items=res.filter(x=>x.exceptions.length).slice(0,4).map(x=>x.exceptions[0]);fixed.clear();after=false;queue();
+  bent=false;if(!panes[2].hidden)seal()}
+})();
 draw();
 }</script><script>// Portada: el contador avanza con la página. Los fotogramas están en contador/ (1600 px) y contador/m/ (960 px).
 {
