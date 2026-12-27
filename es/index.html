@@ -60,6 +60,8 @@ table{border-collapse:collapse;width:100%;font-size:16px;border-top:3px solid va
 .facts b{font-size:clamp(60px,9vw,150px);line-height:.8;color:#ffc94d;white-space:nowrap}.facts span{font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:34ch}
 .three>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding-block:26px;border-top:3px solid currentColor}.three h2{font-size:clamp(21px,1.9vw,28px);line-height:1.08;letter-spacing:-.03em;margin:0}.three p{margin:0;font-size:18px}.three p+p{margin-top:14px}
 .pic{position:relative;overflow:hidden}.pic>img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;margin:0;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}.pic>:not(img){position:relative}#contact p{max-width:1360px;padding-inline-end:max(0px,100% - 44ch);font-size:18px}#contact .act{overflow-wrap:anywhere}
+/* Lo que no hace */
+.gap{display:grid;grid-template-columns:max-content minmax(0,auto);justify-content:start;gap:0 clamp(28px,7vw,120px);margin-block:clamp(26px,3.4vw,48px);align-items:end}.gap p{margin:0;font-size:16px}#gapname{grid-column:1/-1;width:0;min-width:100%;font-weight:700;font-size:18px;margin-bottom:10px}.gap b{display:block;font:900 clamp(48px,max(10vw,min(15vw,60px)),168px)/.95 Archivo,"Arial Black",sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.gap p:last-child b{color:var(--hot)}
 footer.band{padding-block:26px 38px;font-size:16px}footer p{margin:0}
 @media(max-aspect-ratio:13/10){.beat{inset:76px max(18px,4vw) auto;width:auto;display:block}.beat h1,.beat h2{font-size:clamp(36px,11.4vw,84px)}.beat h2.huge{font-size:min(24.5vw,170px)}.beat p{margin-top:14px}.beat .row{margin-top:18px}.beat small{display:block;margin-top:10px}}
 @media(max-width:900px){#bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.pic>img{display:none}}
@@ -90,6 +92,14 @@ footer.band{padding-block:26px 38px;font-size:16px}footer p{margin:0}
 <div id="msg" role="alert"></div>
 <div class="panel"><details open><summary>Tu política</summary><p>Los plazos salen de tu política interna, no de la ley. Los resultados cambian mientras escribes.</p><div class="pol" id="pol"></div></details>
 <details><summary>Columnas de cada fichero, con ejemplos para descargar</summary><p>Usa solo identificadores internos, sin nombres, documentos ni IBAN. Fechas en formato AAAA-MM-DD. Valen comas o puntos y coma. Añade <code>relationship_type</code> (<code>occasional</code> o <code>business</code>) a customers.csv para revisar el tipo de relación. <code>decision</code> es <code>no_suspicion</code> o <code>suspicious</code>.</p><table class="stack"><thead><tr><th>Fichero</th><th>Columnas</th></tr></thead><tbody id="cols"></tbody></table></details></div></section>
+<section class="band" id="limits"><h2>Ya sabes qué falla hoy. ¿Y el mes que viene?</h2>
+<p><b>Esto es lo que esta web no hace.</b> Comprueba los ficheros que cargas, una vez, y no guarda nada. Hay cuatro preguntas que deja sin contestar.</p>
+<div class="gap"><p id="gapname"></p><p>Hoy<b id="today"></b></p><p>El mes que viene<b>?</b></p></div>
+<div class="three">
+<div><h3>¿Vas a mejor o a peor?</h3><p>La web no recuerda tu última comprobación, así que no puede compararla con la de hoy. El mismo porcentaje puede ser una mejora o el principio de un problema.</p></div>
+<div><h3>¿Lo que arreglaste sigue arreglado?</h3><p>Un fallo puede salir de la lista porque se corrigió o porque ya no viene en el fichero. Aquí los dos casos se ven igual.</p></div>
+<div><h3>¿Podrías demostrar que lo revisaste?</h3><p>Puedes copiar la lista y el resumen. Lo que no tendrás es un informe ni un registro de qué datos exactos comprobaste.</p></div>
+<div><h3>¿Quién se encarga de cada fallo?</h3><p>La lista dice qué falla y su nivel. No dice por cuál empezar, quién lo lleva ni si alguien lo cerró.</p></div></div></section>
 <section class="band coal"><h2>Esto ya le ha pasado a otros.</h2><ul class="facts">
 <li><b>+60 M</b><span>de operaciones sin monitorizar en Metro Bank, por un error en la carga de datos.</span></li>
 <li><b>96%</b><span>de 128.531 clientes de MoneyGram con 12 operaciones o más seguían tratados como ocasionales.</span></li>
@@ -456,6 +466,7 @@ function picture(){
 const rate=r=>r.rate===null?"n/a":num(r.rate)+"%";
 function draw(){
  res=E.run(data,policy());for(const r of res){names[r.id]=r.name=tr(r.name);r.question=tr(r.question);for(const e of r.exceptions)e.text=tr(e.text)}
+ $("gapname").textContent=res[0].name+(own?", en tus datos":", en los datos de ejemplo");$("today").textContent=rate(res[0]);
  const all=res.reduce((n,r)=>n+r.exceptions.length,0),gaps=res.filter(r=>r.failed).length,empty=res.filter(r=>!r.population).length,cur=$("ctl").value;
  const read=Object.entries(data).map(([f,r])=>`${f} ${num(r.length)}`).join(", ");
  $("source").textContent=own?`Filas leídas: ${read}. `+"Porcentaje de elementos en los que cada control se ejecutó como debía.":"Datos sintéticos de una entidad de dinero electrónico ficticia. Porcentaje de elementos en los que cada control se ejecutó como debía.";

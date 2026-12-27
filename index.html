@@ -61,6 +61,8 @@ table{border-collapse:collapse;width:100%;font-size:16px;border-top:3px solid va
 .facts b{font-size:clamp(60px,9vw,150px);line-height:.8;color:#ffc94d;white-space:nowrap}.facts span{font-size:clamp(18px,1.8vw,26px);line-height:1.3;max-width:34ch}
 .three>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 40px;padding-block:26px;border-top:3px solid currentColor}.three h2{font-size:clamp(21px,1.9vw,28px);line-height:1.08;letter-spacing:-.03em;margin:0}.three p{margin:0;font-size:18px}.three p+p{margin-top:14px}
 .pic{position:relative;overflow:hidden}.pic>img{position:absolute;right:0;top:0;height:100%;width:auto;max-width:none;margin:0;-webkit-mask:linear-gradient(90deg,#0000,#000 34%);mask:linear-gradient(90deg,#0000,#000 34%)}.pic>:not(img){position:relative}#contact p{max-width:1360px;padding-inline-end:max(0px,100% - 44ch);font-size:18px}#contact .act{overflow-wrap:anywhere}
+/* Lo que no hace */
+.gap{display:grid;grid-template-columns:max-content minmax(0,auto);justify-content:start;gap:0 clamp(28px,7vw,120px);margin-block:clamp(26px,3.4vw,48px);align-items:end}.gap p{margin:0;font-size:16px}#gapname{grid-column:1/-1;width:0;min-width:100%;font-weight:700;font-size:18px;margin-bottom:10px}.gap b{display:block;font:900 clamp(48px,max(10vw,min(15vw,60px)),168px)/.95 Archivo,"Arial Black",sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.gap p:last-child b{color:var(--hot)}
 footer.band{padding-block:26px 38px;font-size:16px}footer p{margin:0}
 @media(max-aspect-ratio:13/10){.beat{inset:76px max(18px,4vw) auto;width:auto;display:block}.beat h1,.beat h2{font-size:clamp(36px,11.4vw,84px)}.beat h2.huge{font-size:min(24.5vw,170px)}.beat p{margin-top:14px}.beat .row{margin-top:18px}.beat small{display:block;margin-top:10px}}
 @media(max-width:900px){#bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.pic>img{display:none}}
@@ -91,6 +93,14 @@ footer.band{padding-block:26px 38px;font-size:16px}footer p{margin:0}
 <div id="msg" role="alert"></div>
 <div class="panel"><details open><summary>Your policy</summary><p>Deadlines come from your own policy, not from the law. Results update as you type.</p><div class="pol" id="pol"></div></details>
 <details><summary>Columns in each file, with examples to download</summary><p>Use internal IDs only: no names, documents or IBANs. Dates as YYYY-MM-DD. Commas or semicolons both work. Add <code>relationship_type</code> (<code>occasional</code> or <code>business</code>) to customers.csv to run the relationship check. <code>decision</code> is <code>no_suspicion</code> or <code>suspicious</code>.</p><table class="stack"><thead><tr><th>File</th><th>Columns</th></tr></thead><tbody id="cols"></tbody></table></details></div></section>
+<section class="band" id="limits"><h2>You know what failed today. What about next month?</h2>
+<p><b>This is what this site does not do.</b> It checks the files you load, once, and keeps nothing. That leaves four questions open.</p>
+<div class="gap"><p id="gapname"></p><p>Today<b id="today"></b></p><p>Next month<b>?</b></p></div>
+<div class="three">
+<div><h3>Are you getting better or worse?</h3><p>The site does not remember your last check, so it cannot compare it with today’s. The same percentage can be progress or the start of a problem.</p></div>
+<div><h3>Is what you fixed still fixed?</h3><p>A failure can leave the list because someone fixed it or because it is no longer in the file. Here, both look the same.</p></div>
+<div><h3>Could you show that you checked?</h3><p>You can copy the list and the summary. What you will not have is a report, or a record of exactly which data you tested.</p></div>
+<div><h3>Who is dealing with each failure?</h3><p>The list says what failed and how severe it is. It does not say where to start, who owns it or whether anyone closed it.</p></div></div></section>
 <section class="band coal"><h2>It has already happened to others.</h2><ul class="facts">
 <li><b>60M+</b><span>transactions left unmonitored at Metro Bank, because of an error in how data was loaded.</span></li>
 <li><b>96%</b><span>of 128,531 MoneyGram customers with 12 or more transactions were still treated as occasional.</span></li>
@@ -457,6 +467,7 @@ function picture(){
 const rate=r=>r.rate===null?"n/a":num(r.rate)+"%";
 function draw(){
  res=E.run(data,policy());for(const r of res){names[r.id]=r.name=tr(r.name);r.question=tr(r.question);for(const e of r.exceptions)e.text=tr(e.text)}
+ $("gapname").textContent=res[0].name+(own?", in your data":", in the sample data");$("today").textContent=rate(res[0]);
  const all=res.reduce((n,r)=>n+r.exceptions.length,0),gaps=res.filter(r=>r.failed).length,empty=res.filter(r=>!r.population).length,cur=$("ctl").value;
  const read=Object.entries(data).map(([f,r])=>`${f} ${num(r.length)}`).join(", ");
  $("source").textContent=own?`Rows read: ${read}. `+"Share of items where each control ran as it should.":"Synthetic sample of a fictional e-money institution. Share of items where each control ran as it should.";
