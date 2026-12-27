@@ -150,7 +150,35 @@ td:nth-child(2){min-width:9em;font-weight:650}td:nth-child(4){min-width:10em}@me
 <div class="row"><a class="act" href="../">Check whether your own controls ran</a><a href="../unmonitored-transactions/">How to check that every transaction reached monitoring</a></div></section>
 <section class="band"><h2>How to read this table</h2><ul class="plain"><li>Lithuania is over-represented. Its register is public and easy to read, so do not use these numbers to compare countries.</li><li>We chose the category of each failure, and we decided which ones describe a control that did not run. Another reader could classify some differently.</li><li>Some decisions can still be appealed or changed. Follow the source for the current status.</li><li>It only covers decisions we could trace to a public source. If one is missing or wrong, please tell us.</li></ul>
 <p class="mute" style="margin-top:14px">Last updated 25 December 2026. You can reuse the table if you link to this page.<br>Isaías: <a href="mailto:vender.co.project@gmail.com">vender.co.project@gmail.com</a></p></section>
-</main><footer class="band"><p>© 2026 Isaías. All rights reserved. <a href="../privacy/">Privacy and terms of use</a> · <a href="../legal-notice/">Legal notice</a></p></footer>
+</main><footer class="band"><p>© 2026 Isaías. All rights reserved. <a href="../privacy/">Privacy and terms of use</a> · <a href="../legal-notice/">Legal notice</a></p></footer><style>
+/* Panel de correo */
+#mail{width:min(620px,100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;padding:clamp(20px,4vw,36px);background:light-dark(#fff,#1f1b12);color:light-dark(#15120b,#f6efdf)}#mail::backdrop{background:#15120bcc}
+#mail h2{font-size:clamp(28px,4.4vw,42px);line-height:1;margin:0 0 14px;padding:0}#mail p{margin:0 0 14px;font-size:16px}#mail .to{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding-block:12px;border-block:3px solid currentColor;margin-bottom:18px}#mail .to b{font-size:clamp(17px,2.4vw,21px);overflow-wrap:anywhere;user-select:all}
+#mail label{display:block;font-weight:700;margin-bottom:6px}#mail textarea{display:block;width:100%;height:min(262px,38dvh);min-height:120px;padding:12px;border:2px solid currentColor;border-radius:0;background:light-dark(#fff,#15120b);color:inherit;font:inherit;font-size:16px;resize:vertical}
+#mail .go{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}#mail button,#mail .go a{display:inline-flex;align-items:center;min-height:48px;padding:8px 18px;border:0;border-radius:0;background:none;box-shadow:inset 0 0 0 2px currentColor;color:inherit;font:inherit;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}#mail .go a:first-child{background:#f9bd45;color:#15120b;box-shadow:none}#mail button:hover,#mail .go a:hover{text-decoration:underline;text-underline-offset:4px}#mail :focus-visible{outline:3px solid light-dark(#15120b,#f9bd45);outline-offset:3px}
+#mail .end{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:18px}#mail .end [role=status]{flex:1;font-size:16px;min-height:1.5em}
+</style>
+<dialog id="mail" aria-labelledby="mailh"><h2 id="mailh">Write to us</h2><p>Copy the address, or open the message in your email. Nothing is sent until you send it. Please leave out customer data.</p>
+<div class="to"><b id="mailto"></b><button type="button" id="mailcopy" autofocus>Copy address</button></div>
+<label for="mailtext">Your message</label><textarea id="mailtext" name="mailtext" autocomplete="off"></textarea>
+<div class="go"><a id="mailg" target="_blank" rel="noopener">Open in Gmail</a><a id="mailo" target="_blank" rel="noopener">Open in Outlook</a><a id="mailapp" data-direct>Use my email app</a></div>
+<div class="end"><button type="button" id="mailall">Copy message</button><span role="status" id="mailsaid"></span><button type="button" id="mailx">Close</button></div></dialog>
+<script>{
+// Un enlace mailto no hace nada si el ordenador no tiene programa de correo: el panel responde siempre. No envía nada por su cuenta.
+const $=i=>document.getElementById(i),box=$("mail"),W={"subject": "AML control check", "trial": "Hello,\n\nI am interested in the 30-day free trial.\n\nFirm:\nMy role:\nCountry:\nWhat we would like to check:\n", "plain": "Hello,\n\n", "copied": "Address copied.", "copiedall": "Message copied.", "blocked": "Your browser blocked the copy. It is selected: copy it yourself."};let to="",subject="";
+const links=()=>{const e=encodeURIComponent,s=e(subject),b=e($("mailtext").value.replace(/\r?\n/g,"\r\n"));
+ $("mailg").href=`https://mail.google.com/mail/?view=cm&fs=1&to=${e(to)}&su=${s}&body=${b}`;
+ $("mailo").href=`https://outlook.office.com/mail/deeplink/compose?to=${e(to)}&subject=${s}&body=${b}`;
+ $("mailapp").href=`mailto:${to}?subject=${s}&body=${b}`};
+document.addEventListener("click",ev=>{const a=ev.target.closest?.('a[href^="mailto:"]');if(!a||"direct" in a.dataset||!box.showModal||ev.ctrlKey||ev.metaKey||ev.shiftKey)return;
+ ev.preventDefault();const u=new URL(a.href);to=decodeURIComponent(u.pathname);subject=u.searchParams.get("subject")||W.subject;
+ $("mailto").textContent=to;$("mailtext").value=a.id==="hmail"?W.trial:W.plain;$("mailsaid").textContent="";links();box.showModal()});
+$("mailtext").oninput=links;
+const copy=async(text,said,node)=>{try{await navigator.clipboard.writeText(text);$("mailsaid").textContent=said}catch{if(node.select)node.select();else getSelection().selectAllChildren(node);$("mailsaid").textContent=W.blocked}};
+$("mailcopy").onclick=()=>copy(to,W.copied,$("mailto"));$("mailall").onclick=()=>copy($("mailtext").value,W.copiedall,$("mailtext"));
+$("mailx").onclick=()=>box.close();let down;box.onpointerdown=e=>down=e.target;box.onclick=e=>{if(e.target===box&&down===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
+}</script>
+
 <script>// Recuento a mano: una marca por elemento comprobado, en grupos de cinco. Las que fallan van en rojo.
 // Marks(canvas, {pick}).show({n, miss: [{at: 0..1, ...}], failed}, animar)
 const Marks = (canvas, { pick }) => {
